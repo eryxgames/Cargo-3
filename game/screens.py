@@ -463,7 +463,8 @@ class ScreensMixin:
 
         # Current chapter info
         current_chapter_obj = self.story_manager.chapters[self.story_manager.current_chapter]
-        story_content.append([f"Current Chapter {self.story_manager.get_chapter_number_roman()} : {current_chapter_obj.title}"])
+        story_content.append(["Now: " + self.story_manager.chapter_heading(self.story_manager.current_chapter,
+                                                                            current_chapter_obj.title)])
         story_content.append([f"Plot Points: {self.story_manager.plot_points}"])
 
         # Completed story beats

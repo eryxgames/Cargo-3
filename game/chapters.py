@@ -248,20 +248,21 @@ class StoryMilestone:
             completion_message = [
                 f"Milestone Completed: {self.title}!",
                 self.description,
-                "",
-                "Rewards:"
             ]
 
-            # Add rewards to message
+            # the rewards, under a heading only when there are some
+            rewards = []
             for reward_type, value in self.rewards.items():
                 if reward_type == "money":
-                    completion_message.append(f"• {game.format_money(value)} credits")
+                    rewards.append(f"• {game.format_money(value)} credits")
                 elif reward_type == "plot_points":
-                    completion_message.append(f"• {value} plot points")
+                    rewards.append(f"• {value} plot points")
                 elif reward_type == "research_points":
-                    completion_message.append(f"• {value} research points")
+                    rewards.append(f"• {value} research points")
                 elif reward_type == "items":
-                    completion_message.append(f"• Items: {', '.join(value)}")
+                    rewards.append(f"• Items: {', '.join(value)}")
+            if rewards:
+                completion_message += ["", "Rewards:"] + rewards
 
             # Add unlock messages
             if unlock_messages:
@@ -437,7 +438,7 @@ class StoryManager:
         first_chapter = self.chapters["ch1"]
 
         self.game.display_story_message([
-            f"Chapter I.: {first_chapter.title}",
+            self.chapter_heading("ch1", first_chapter.title),
             first_chapter.description,
             "",
             "Your journey begins..."
@@ -580,7 +581,7 @@ class StoryManager:
         opening = " ".join(story.text_of(chapter_obj.id, fallback=chapter_obj.description)) if story else \
             chapter_obj.description
         self.game.display_story_message([
-            f"{self.get_chapter_label()}: {chapter_obj.title}",
+            self.chapter_heading(self.current_chapter, chapter_obj.title),
             opening,
             "",
             "New milestones await..."
@@ -665,6 +666,11 @@ class StoryManager:
                 game.display_story_message(["A word at the bar", ""] + game.word_wrap(
                     "An old dock master who has seen a hundred captains come and go leans over: '" + text + "'"), pause=1)
                 return
+
+    def chapter_heading(self, chapter_string, title):
+        """'Chapter II. Old Friends', 'Finale: Home': the label's own full stop is enough."""
+        label = self.get_chapter_label(chapter_string)
+        return f"{label} {title}" if label.endswith(".") else f"{label}: {title}"
 
     def get_chapter_label(self, chapter_string=None):
         """'Chapter II.' for a numbered chapter, 'Finale' for an ending"""

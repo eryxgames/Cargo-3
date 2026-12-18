@@ -1,9 +1,9 @@
 **Cargo 3** is the last part of the Cargo trilogy: a text-based space trading saga for your terminal, set in the hard-SF Eryxian universe.
 
-Centuries after the Debacle, a captain comes back without a ship. Work the docks, sign on as an able hand in other people's holds, find old friends who should be long dead, and earn a bridge again.
+2533, just after the Great Debacle: a captain comes back without a ship. Work the docks, sign on as an able hand in other people's holds, find old friends who should be long dead, and earn a bridge again.
 
 - Begin on foot: dock jobs, berths on other ships, a locker of your own trade.
-- Every way back to a ship is a story of its own.
+- Every way back to a ship is a story of its own; six chapters, 2533 to about 2600, three endings.
 - A captain who finished Cargo 1 or Cargo 2 can start as themselves; the people they met remember.
 - Music composed as you play, twelve styles, any terminal from 36 columns.
 

@@ -1,4 +1,4 @@
-# Release: push a tag like v2.2.0 and this workflow
+# Release: push a tag like v3.0.0 and this workflow
 #   1. runs the quick checks,
 #   2. builds cargo3.exe for Windows (PyInstaller, one file, no Python needed),
 #   3. makes a GitHub release: .github/release-intro.md ({version} filled in), then the notes for
@@ -9,7 +9,7 @@
 # smoke-tests them, and leaves them (and the release notes) as the run's artifacts; no release, no
 # itch.io.
 #
-# The tag must match VERSION in game/__init__.py, and CHANGELOG.md needs a "## 2.2.0" section.
+# The tag must match VERSION in game/__init__.py, and CHANGELOG.md needs a "## 3.0.0" section.
 # itch.io channels: "windows" (cargo3.exe) and "linux-mac" (the Python game, needs Python 3.8+;
 # also runs on Windows and in Termux). Set ITCH_PROJECT below to the page's user/slug.
 name: Release

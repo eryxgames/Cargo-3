@@ -1,25 +1,23 @@
 # Cargo 3
 
 The last part of the Cargo trilogy, set in the [Eryxian universe](https://github.com/eryxgames/eryxian/wiki).
-A captain without a ship, centuries after the Debacle, works the docks and other people's holds
-until they are trusted with a bridge again.
+A captain without a ship, in 2533, just after the Great Debacle, works the docks and other
+people's holds until they are trusted with a bridge again.
 
 ```console
 >>>
         ╔═══════ C Δ R G Ω ≡ ═══════╗
         ║     Space Trading Saga    ║
         ╚═══════════════════════════╝
-               Version 3.0.0-dev
+               Version 3.0.0
 ```
 
 ## Status
 
-Being built (November 2026). The first milestone (M0) starts from Cargo 2.2's engine and turns
-it around: the captain begins on foot.
+Released: 3.0.0 (December 2026). Cargo 2.2's engine, turned around so the captain begins on foot,
+with CLIo 2.2.1's screen and sound layer (banners, pictures in pixels, blocks or braille,
+animation effects) beside it. What is in it:
 
-- **Now:** Cargo 2.2's engine running as Cargo 3, with CLIo 2.2.1's screen and sound layer
-  (banners, pictures in pixels, blocks or braille, animation effects) beside it, and a story
-  frame of three chapters to be written into: the hiring hall, old friends, a bridge again.
 - The person and the ship apart: money, equipment, research points and six skills (loader,
   mechanic, gunner, navigator, steward, broker) are the captain's; a ship the captain owns
   spends and earns through them, and the story and the records work without a ship.
@@ -72,11 +70,8 @@ it around: the captain begins on foot.
   kill.
 - What the game shows stays on screen until it is read: a turn's screen waits for Enter when
   the last thing shown was a message the player has not answered.
-- **Next:** a playtest of the whole story; the economy afloat (trade still makes a captain rich
-  quickly, and the bot buys little equipment); labour events afloat.
-
-The plan (the shipless chapters, the ways to the first ship, fights on foot, investments
-matured from Cargo 2) is in the project's design document.
+- **Next:** after the release, the trilogy is fine-tuned: the story, the economy afloat (trade
+  still makes a captain rich quickly), labour events afloat, and the newer CLIo's tricks.
 
 ## Playing
 

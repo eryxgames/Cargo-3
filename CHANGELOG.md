@@ -2,7 +2,37 @@
 
 Cargo 3, the last part of the Cargo trilogy. Versions follow the game (`game/__init__.py`).
 
-## 3.0.0-dev
+## 3.0.0
+
+The last part of the trilogy, first release. 2533: a captain comes back with a licence and a
+kit bag, and no ship.
+
+- **On foot.** Work shifts at the docks (the cargo ring, the hovertank plant at Delta, the deep
+  levels at Gamma, the farm drums at Beta), sign on as an able hand on other people's ships, buy
+  passage, keep a locker of private trade. Six skills rise with practice; wounds heal with rest.
+- **The docks have weather.** Strikes, rush orders, gas, rich seams, convoys, audits and
+  crackdowns move the wages and close jobs for a few turns. Cross a picket line or stand with
+  it, clear the gas, inform or keep quiet: the docks remember.
+- **Fights on foot,** round by round: strike, shoot, grapple, guard, talk them down, run or pay.
+  Gear from the outfitter, lessons with the masters, implants at Epsilon.
+- **Six chapters, 2533 to about 2600.** The hiring hall; five old friends, each with one thing
+  a ship needs; your own ship in the Mandate's yard, and six ways to get it out; the ring's beat
+  at the Builder Site and the long leg home; who holds the ring; the restart. Three endings.
+- **Prices that climb.** Implants, upgrades, modules and gear cost more the more you have, on
+  one curve, and the sellers remark on it (so does the captain).
+- **One captain, three parts.** A captain who finished Cargo 1 or Cargo 2 starts as themselves,
+  and the people they met remember. Some things in 2533 can only be mended in the past: export
+  the captain, do the errand in Cargo 1 (1.3.0 or newer) or Cargo 2 (2.3.0 or newer), and come
+  back.
+- Twelve styles, music composed as you play, any terminal from 36 columns: Windows (one
+  executable) or Python 3.8+ on Linux, macOS, Windows and Termux.
+- Fixed before release: chapter headings read "Chapter I. The Hiring Hall" (they had a stray
+  colon after the numeral's full stop), and a milestone with no rewards no longer shows an empty
+  "Rewards:" heading.
+
+How it was built, step by step: the development notes, further down this file.
+
+## Building 3.0.0 (development notes)
 
 - Fixed: the port's price forecast (`prices`, with a ship) was titled "{port_broker}", a Cargo 1
   name this part never declared. `tools/placeholders.py` makes sure no name is shown as a raw

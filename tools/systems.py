@@ -350,6 +350,21 @@ expect("round" not in text, "a skiff is still settled in one roll")
 expect(abs(tactics.round_chance(0.6) ** 2 * (3 - 2 * tactics.round_chance(0.6)) - 0.6) < 1e-6,
        "a race of rounds is won as often as the fight's odds")
 
+# ---- the story's headings -------------------------------------------------------------------------
+game, io = headless.new_game(cargo)
+sm = game.story_manager
+expect(sm.chapter_heading("ch1", "The Hiring Hall") == "Chapter I. The Hiring Hall",
+       "a chapter's heading has one full stop: %r" % sm.chapter_heading("ch1", "The Hiring Hall"))
+expect(sm.chapter_heading("ending_home", "Home") == "Finale: Home", "an ending's heading: Finale: Home")
+shown = []
+game.display_story_message = lambda message, *a, **k: shown.append(list(message))
+from game.chapters import StoryMilestone  # noqa: E402
+StoryMilestone("bare", "Bare", "A milestone that only moves the story.", {}).complete(game)
+expect(shown and "Rewards:" not in shown[-1], "a milestone with no rewards shows no Rewards heading: %s" % shown[-1:])
+StoryMilestone("paid", "Paid", "A milestone that pays.", {}, rewards={"money": 500}).complete(game)
+expect(shown and "Rewards:" in shown[-1] and any("500" in line for line in shown[-1]),
+       "a milestone with rewards lists them: %s" % shown[-1:])
+
 for problem in problems:
     print("FAIL", problem)
 print("systems: %s" % ("ok" if not problems else "%d problems" % len(problems)))
